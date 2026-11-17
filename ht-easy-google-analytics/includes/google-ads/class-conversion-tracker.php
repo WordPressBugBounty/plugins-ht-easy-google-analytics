@@ -200,8 +200,7 @@ class Conversion_Tracker {
 			return;
 		}
 
-		$conversion_id = 'AW-' . esc_js( $this->settings['conversion_id'] );
-		$conversion_label = esc_js( $conversion_label );
+		$conversion_id = 'AW-' . $this->settings['conversion_id'];
 
 		// Use items directly from purchase_data (GA4 format is compatible with Google Ads)
 		$items = ! empty( $purchase_data['items'] ) ? $purchase_data['items'] : array();
@@ -214,7 +213,7 @@ class Conversion_Tracker {
 				function trackConversion() {
 					if (typeof gtag !== 'undefined') {
 						gtag('event', 'conversion', {
-							'send_to': '<?php echo $conversion_id; ?>/<?php echo $conversion_label; ?>',
+							'send_to': '<?php echo esc_js( $conversion_id ); ?>/<?php echo esc_js( $conversion_label ); ?>',
 							'transaction_id': '<?php echo esc_js( $purchase_data['transaction_id'] ); ?>',
 							'value': <?php echo floatval( $purchase_data['value'] ); ?>,
 							'currency': '<?php echo esc_js( $purchase_data['currency'] ); ?>',
@@ -227,8 +226,8 @@ class Conversion_Tracker {
 
 						<?php if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) : ?>
 						console.log('Google Ads Conversion tracked:', {
-							conversion_id: '<?php echo $conversion_id; ?>',
-							label: '<?php echo $conversion_label; ?>',
+							conversion_id: '<?php echo esc_js( $conversion_id ); ?>',
+							label: '<?php echo esc_js( $conversion_label ); ?>',
 							transaction_id: '<?php echo esc_js( $purchase_data['transaction_id'] ); ?>',
 							value: <?php echo floatval( $purchase_data['value'] ); ?>,
 							currency: '<?php echo esc_js( $purchase_data['currency'] ); ?>',
@@ -307,7 +306,7 @@ class Conversion_Tracker {
 			return;
 		}
 
-		$conversion_id = 'AW-' . esc_js( $this->settings['conversion_id'] );
+		$conversion_id = 'AW-' . $this->settings['conversion_id'];
 		// Get purchase label for legacy delayed conversions
 		$purchase_label = $this->get_conversion_label( 'purchase' );
 
@@ -328,7 +327,7 @@ class Conversion_Tracker {
 
 								// Prepare conversion data (same structure as GA4)
 								var conversionData = {
-									'send_to': '<?php echo $conversion_id; ?>/<?php echo esc_js( $purchase_label ); ?>',
+									'send_to': '<?php echo esc_js( $conversion_id ); ?>/<?php echo esc_js( $purchase_label ); ?>',
 									'transaction_id': conversion.transaction_id,
 									'value': parseFloat(conversion.value),
 									'currency': conversion.currency,
@@ -358,12 +357,12 @@ class Conversion_Tracker {
 						// Clear user meta via AJAX
 						if (typeof jQuery !== 'undefined') {
 							jQuery.ajax({
-								url: '<?php echo admin_url( 'admin-ajax.php' ); ?>',
+								url: '<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>',
 								type: 'POST',
 								data: {
 									action: 'htga4_clear_pending_conversions',
-									nonce: '<?php echo wp_create_nonce( 'htga4_clear_pending_conversions' ); ?>',
-									user_id: <?php echo get_current_user_id(); ?>
+									nonce: '<?php echo esc_js( wp_create_nonce( 'htga4_clear_pending_conversions' ) ); ?>',
+									user_id: <?php echo absint( get_current_user_id() ); ?>
 								}
 							});
 						}

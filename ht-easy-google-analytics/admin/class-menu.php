@@ -123,7 +123,7 @@ class Menu {
         ?>
         <script>
             jQuery(document).ready(function($) {
-                const $subMenuItems = $('<?php echo $submenu_items; ?>');
+                const $subMenuItems = $('<?php echo esc_js( $submenu_items ); ?>');
             
                 // Function to handle menu activation
                 const activateMenuItem = (hash) => {

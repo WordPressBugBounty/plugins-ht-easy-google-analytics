@@ -173,7 +173,7 @@ class Manager {
 	 * Output Google Ads global site tag
 	 */
 	public function output_global_site_tag() {
-		$conversion_id = esc_js( $this->settings['conversion_id'] );
+		$conversion_id = $this->settings['conversion_id'];
 
 		// Check if gtag.js is already loaded by GA4
 		$ga4_settings = get_option( 'htga4_settings', array() );
@@ -182,7 +182,7 @@ class Manager {
 		?>
 		<!-- Google Ads Conversion Tracking - HT Easy GA4 -->
 		<?php if ( ! $ga4_measurement_id ) : ?>
-		<script async src="https://www.googletagmanager.com/gtag/js?id=AW-<?php echo $conversion_id; ?>"></script>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=AW-<?php echo esc_attr( rawurlencode( $conversion_id ) ); ?>"></script>
 		<?php endif; ?>
 		<script>
 			window.dataLayer = window.dataLayer || [];
@@ -195,13 +195,13 @@ class Manager {
 			}
 
 			// Configure Google Ads
-			gtag('config', 'AW-<?php echo $conversion_id; ?>', {
+			gtag('config', 'AW-<?php echo esc_js( $conversion_id ); ?>', {
 				'send_page_view': false
 			});
 
 			// Store conversion ID for later use
 			window.htga4_google_ads = {
-				conversion_id: 'AW-<?php echo $conversion_id; ?>'
+				conversion_id: 'AW-<?php echo esc_js( $conversion_id ); ?>'
 			};
 		</script>
 		<!-- End Google Ads Conversion Tracking -->

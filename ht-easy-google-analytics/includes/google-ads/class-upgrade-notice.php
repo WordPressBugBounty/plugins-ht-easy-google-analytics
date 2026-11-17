@@ -113,7 +113,7 @@ class Upgrade_Notice {
 
 		?>
 		<div class="notice notice-info is-dismissible htga4-upgrade-notice" data-notice-id="feature-discovery">
-			<h3><?php echo $feature['icon'] . ' ' . esc_html( $feature['title'] ); ?></h3>
+			<h3><?php echo esc_html( $feature['icon'] . ' ' . $feature['title'] ); ?></h3>
 			<p><?php echo esc_html( $feature['message'] ); ?></p>
 			<p>
 				<a href="<?php echo esc_url( $this->get_upgrade_url( 'feature_discovery' ) ); ?>" class="button button-primary" target="_blank">
@@ -145,7 +145,7 @@ class Upgrade_Notice {
 					$.post(ajaxurl, {
 						action: 'htga4_dismiss_upgrade_notice',
 						notice_id: noticeId,
-						nonce: '<?php echo wp_create_nonce( 'htga4_dismiss_notice' ); ?>'
+						nonce: '<?php echo esc_js( wp_create_nonce( 'htga4_dismiss_notice' ) ); ?>'
 					});
 				});
 			});
@@ -179,7 +179,7 @@ class Upgrade_Notice {
 					$.post(ajaxurl, {
 						action: 'htga4_dismiss_upgrade_notice',
 						notice_id: noticeId,
-						nonce: '<?php echo wp_create_nonce( 'htga4_dismiss_notice' ); ?>'
+						nonce: '<?php echo esc_js( wp_create_nonce( 'htga4_dismiss_notice' ) ); ?>'
 					});
 				});
 

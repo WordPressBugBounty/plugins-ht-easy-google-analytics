@@ -155,8 +155,15 @@ if( !function_exists('htga4_get_api_base_url') ){
             $redirect_uri = get_site_url();
         }
         
+        // The auth server's WordPress runs at the domain root; redirect_uris points at a page
+        // under it (/connect-ga4/), so build the REST base from scheme://host[:port] only.
+        $parts = wp_parse_url( $redirect_uri );
+        if ( ! empty( $parts['scheme'] ) && ! empty( $parts['host'] ) ) {
+            $redirect_uri = $parts['scheme'] . '://' . $parts['host'] . ( ! empty( $parts['port'] ) ? ':' . $parts['port'] : '' );
+        }
+
         // Construct and return the REST base URL
-        return $redirect_uri . '/index.php?rest_route=/htga4/';
+        return untrailingslashit( $redirect_uri ) . '/index.php?rest_route=/htga4/';
     }
 }
 
