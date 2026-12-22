@@ -2,8 +2,8 @@
 Contributors: htplugins, hasthemes, zenaulislam, aslamhasib, yeasinrony
 Tags: google, analytics, google analytics, google analytics plugin, ga4, ga, google analytics dashboard, google analytics widget, WordPress analytics, web analytics, ecommerce
 Requires at least: 5.0
-Tested up to: 7.0
-Stable tag: 1.9.6
+Tested up to: 7.1
+Stable tag: 1.9.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -203,6 +203,9 @@ Needs assistance to use this plugin?
 Feel free to [Contact us](https://hasthemes.com/contact-us/)
 
 == Changelog ==
+= Version: 1.9.7 - Date: 22 Dec 2026 =
+* Fixed: Google Ads Conversion ID field cut off IDs longer than 10 digits
+
 = Version: 1.9.6 - Date: 17 Nov 2026 =
 * Fixed: Google sign-in appeared to fail and reports did not load because the plugin could not reach the authentication server
 * Fixed: Output escaping in Google Ads conversion tracking, upgrade notice and admin menu scripts
